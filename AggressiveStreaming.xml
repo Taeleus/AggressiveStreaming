@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PluginData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
   <Id>790c40e3-2e99-4be1-972a-5e74e626db7e</Id>
+  <RepoId>Taeleus/AggressiveStreaming</RepoId>
   <FriendlyName>Aggressive Streaming (Magnetar)</FriendlyName>
-  <Author>Alioth Merak (original patch); local Magnetar adaptation</Author>
-  <Tooltip>Reduces distance-based replication update and send intervals.</Tooltip>
-  <Description>Server-only local plugin. Applies configured caps when VRage regenerates replication layers. Restart after changing settings.</Description>
+  <Author>Alioth Merak (original patch) / Taeleus (Magnetar port)</Author>
+  <Tooltip>Improve distant-grid streaming by reducing replication intervals.</Tooltip>
+  <Description>Server-side replication optimization for Space Engineers dedicated servers running Magnetar. Reduces distance-based replication update and send intervals to help distant grids appear sooner within the configured sync range. Configurable through Quasar, with persistent settings and replication-layer diagnostics. No client plugin required. Available through TaeHub. Restart after changing settings.</Description>
   <SourceDirectories><Directory>ServerPlugin</Directory></SourceDirectories>
   <Runtimes>CLR,CoreCLR</Runtimes>
   <Platforms>Windows,Linux</Platforms>
