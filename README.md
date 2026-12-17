@@ -55,3 +55,7 @@ Uses Magnetar's documented IPlugin lifecycle, PluginSdk configuration/logging/co
 Source layout: `ServerPlugin/` is the only manifest source directory. `Tests/` contains an optional standalone .NET 10 console test project for the interval policy; run `dotnet run --project Tests/IntervalPolicyTests.csproj`. It is not compiled by Magnetar. The test project does not simulate the game scheduler.
 
 Qualification: source reviewed against the supplied snippet and Magnetar SDK patterns; no installed game assemblies, .NET SDK, or live server were available in the authoring environment. Neither the optional C# test project nor the game plugin has been compiled or runtime-tested there. First deployment is a development test, not a stable release.
+
+## Configuration persistence update
+
+On regular servers, configuration changes delivered by Quasar through SDK property setters are now saved immediately to the existing local XML file using ConfigStorage. Startup logs identify the file path; edits log `Configuration saved to ...`. Failed saves are logged and retried on the next change or orderly disposal. In canonical managed mode, the deployment owns configuration and the plugin does not write local XML. Existing values that were lost before this update must be entered again. Test by changing a setting, confirming the save log, restarting, and checking the value. This change does not alter plugin IDs, defaults, or operational policy. Compilation and restart persistence require validation on the installed server.

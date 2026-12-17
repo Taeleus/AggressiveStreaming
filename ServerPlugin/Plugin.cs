@@ -20,6 +20,7 @@ namespace AggressiveStreaming
         internal static readonly Logger Log = Logger.Create("AggressiveStreaming");
         internal static Plugin Instance { get; private set; }
         public Settings PluginConfig { get; private set; }
+        private ConfigPersistence persistence;
 
         private static readonly object Gate = new object();
         private Harmony harmony;
@@ -38,7 +39,7 @@ namespace AggressiveStreaming
             {
                 string path = Path.Combine(MyFileSystem.UserDataPath, "Storage", "AggressiveStreaming.Magnetar.xml");
                 PluginConfig = ConfigStorage.LoadXml<Settings>(path);
-                if (!File.Exists(path)) ConfigStorage.SaveXml(PluginConfig, path);
+                persistence = new ConfigPersistence(PluginConfig, path);
                 // Freeze policy at startup. Quasar changes require a full process restart;
                 // never silently claim existing per-client schedules were rebuilt.
                 active = PluginConfig.Enabled;
@@ -184,6 +185,8 @@ namespace AggressiveStreaming
 
         public void Dispose()
         {
+            persistence?.Dispose();
+            persistence = null;
             lock (Gate)
             {
                 installed = false;
